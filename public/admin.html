@@ -6,199 +6,219 @@
 <title>编辑台 - 科技工作台</title>
 <style>
   :root {
-    --bg-primary: #050d1a;
-    --bg-secondary: #081525;
-    --bg-card: #0c1f38;
-    --bg-card-hover: #112850;
-    --border: #1a3a6e;
-    --border-bright: #2a5a9e;
-    --accent: #00aaff;
-    --accent-dim: rgba(0,170,255,0.12);
-    --accent-glow: rgba(0,170,255,0.35);
-    --text-primary: #ddeeff;
-    --text-secondary: #6a9fcc;
-    --text-dim: #3a6a9a;
+    --bg-base: #030810;
+    --bg-surface: #071020;
+    --bg-elevated: #0c1a30;
+    --bg-card: rgba(12,26,48,0.7);
+    --border: rgba(30,70,130,0.4);
+    --border-bright: rgba(60,130,220,0.5);
+    --accent: #00a8ff;
+    --accent-dim: rgba(0,168,255,0.1);
+    --accent-glow: rgba(0,168,255,0.3);
+    --text-primary: #e0eef8;
+    --text-secondary: #7aaad4;
+    --text-dim: #3d6090;
     --success: #00e5a0;
     --danger: #ff4d6a;
     --warning: #ffb020;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: var(--bg-primary);
+    background: var(--bg-base);
     color: var(--text-primary);
-    font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+    font-family: 'SF Pro Display', 'PingFang SC', -apple-system, 'Segoe UI', sans-serif;
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
   }
   body::before {
     content: '';
     position: fixed;
     inset: 0;
-    background-image: linear-gradient(rgba(0,140,255,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,140,255,0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0,120,255,0.05) 0%, transparent 60%);
     pointer-events: none;
     z-index: 0;
   }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(rgba(0,140,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,140,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
   .header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(5,13,26,0.95);
-    backdrop-filter: blur(20px);
+    background: rgba(3,8,16,0.9);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     border-bottom: 1px solid var(--border);
-    padding: 0 24px;
-    height: 60px;
+    padding: 0 32px;
+    height: 64px;
     display: flex;
     align-items: center;
     justify-content: space-between;
   }
-  .header-left { display: flex; align-items: center; gap: 16px; }
-  .logo {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 18px; font-weight: 700; color: var(--accent);
-  }
-  .logo-icon {
-    width: 32px; height: 32px;
-    background: linear-gradient(135deg, var(--accent), #0055cc);
-    border-radius: 8px; display: flex; align-items: center; justify-content: center;
-    font-size: 16px; box-shadow: 0 0 20px var(--accent-glow);
-  }
+  .header-left { display: flex; align-items: center; gap: 20px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 600; color: var(--text-primary); }
+  .logo-icon { width: 30px; height: 30px; background: linear-gradient(135deg, var(--accent), #0060cc); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; box-shadow: 0 4px 16px var(--accent-glow); }
   .header-right { display: flex; align-items: center; gap: 10px; }
   .btn {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 500;
     cursor: pointer; border: 1px solid var(--border); background: var(--bg-card);
     color: var(--text-primary); text-decoration: none; transition: all 0.2s;
-    font-family: inherit;
+    font-family: inherit; backdrop-filter: blur(10px);
   }
-  .btn:hover { border-color: var(--accent); background: var(--accent-dim); }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), #0066cc);
-    border-color: var(--accent); color: #fff;
-  }
-  .btn-primary:hover { background: linear-gradient(135deg, #22bbff, #0088ee); box-shadow: 0 0 25px var(--accent-glow); }
-  .btn-success { background: linear-gradient(135deg, var(--success), #00b877); border-color: var(--success); color: #fff; }
-  .btn-success:hover { box-shadow: 0 0 25px rgba(0,229,160,0.4); }
-  .btn-danger { background: linear-gradient(135deg, var(--danger), #cc2244); border-color: var(--danger); color: #fff; }
+  .btn:hover { border-color: var(--accent); background: var(--accent-dim); box-shadow: 0 0 20px var(--accent-glow); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #0070dd); border-color: transparent; color: #fff; box-shadow: 0 4px 16px rgba(0,168,255,0.25); }
+  .btn-primary:hover { background: linear-gradient(135deg, #22bbff, #0090ff); box-shadow: 0 4px 24px rgba(0,168,255,0.4); border-color: transparent; }
+  .btn-success { background: linear-gradient(135deg, var(--success), #00b877); border-color: transparent; color: #fff; }
+  .btn-success:hover { box-shadow: 0 4px 24px rgba(0,229,160,0.3); border-color: transparent; }
+  .btn-danger { background: rgba(255,60,90,0.1); border-color: rgba(255,60,90,0.3); color: var(--danger); }
+  .btn-danger:hover { background: rgba(255,60,90,0.2); border-color: var(--danger); }
   .btn-sm { padding: 5px 10px; font-size: 12px; }
-  .main { position: relative; z-index: 1; display: flex; min-height: calc(100vh - 60px); }
-  .sidebar { width: 220px; border-right: 1px solid var(--border); padding: 20px 16px; overflow-y: auto; flex-shrink: 0; }
-  .sidebar-title { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-dim); margin-bottom: 12px; }
-  .widget-type-btn {
-    display: flex; align-items: center; gap: 10px; width: 100%;
-    padding: 10px 12px; margin-bottom: 6px; background: var(--bg-card);
-    border: 1px solid var(--border); border-radius: 8px; color: var(--text-primary);
+
+  .main { position: relative; z-index: 1; display: flex; min-height: calc(100vh - 64px); }
+
+  /* Sidebar */
+  .sidebar { width: 240px; flex-shrink: 0; border-right: 1px solid var(--border); padding: 24px 16px; overflow-y: auto; }
+  .sidebar-title { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-dim); margin-bottom: 12px; padding-left: 8px; font-weight: 600; }
+  .type-btn {
+    display: flex; align-items: center; gap: 12px; width: 100%;
+    padding: 12px 14px; margin-bottom: 4px; background: transparent;
+    border: 1px solid transparent; border-radius: 10px; color: var(--text-secondary);
     cursor: pointer; font-size: 13px; font-family: inherit; text-align: left; transition: all 0.2s;
   }
-  .widget-type-btn:hover { border-color: var(--accent); background: var(--accent-dim); color: var(--accent); }
-  .widget-type-btn .icon { font-size: 18px; }
-  .content { flex: 1; padding: 24px; overflow-y: auto; }
+  .type-btn:hover { background: var(--bg-card); border-color: var(--border); color: var(--text-primary); }
+  .type-btn .icon { font-size: 20px; }
+  .type-btn .label { font-weight: 500; }
+  .type-btn .desc { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+
+  /* Content */
+  .content { flex: 1; padding: 28px 32px; overflow-y: auto; }
   .content-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-  .content-title { font-size: 20px; font-weight: 600; }
-  .widget-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-  .widget-item {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 12px; overflow: hidden; transition: all 0.2s;
+  .content-title { font-size: 20px; font-weight: 600; letter-spacing: -0.3px; }
+  .content-subtitle { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
+
+  /* Widget list grid */
+  .widget-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .widget-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; transition: all 0.25s; backdrop-filter: blur(16px);
   }
-  .widget-item:hover { border-color: var(--border-bright); box-shadow: 0 4px 20px rgba(0,120,255,0.1); }
-  .widget-item-header {
+  .widget-card:hover { border-color: var(--border-bright); box-shadow: 0 4px 24px rgba(0,100,200,0.1); }
+  .widget-card-header {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 16px; background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+    padding: 14px 16px; background: rgba(0,40,80,0.15); border-bottom: 1px solid var(--border);
   }
-  .widget-item-info { display: flex; align-items: center; gap: 10px; }
-  .widget-item-icon { font-size: 20px; }
-  .widget-item-title { font-size: 14px; font-weight: 600; }
-  .widget-item-type { font-size: 11px; color: var(--text-dim); }
-  .widget-item-actions { display: flex; gap: 6px; }
-  .widget-item-body { padding: 16px; }
+  .widget-info { display: flex; align-items: center; gap: 10px; }
+  .widget-icon { font-size: 20px; }
+  .widget-info-text .name { font-size: 14px; font-weight: 600; }
+  .widget-info-text .type { font-size: 11px; color: var(--text-dim); margin-top: 1px; }
+  .widget-actions { display: flex; gap: 6px; }
+  .widget-card-body { padding: 16px; }
+  .widget-preview { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+  .widget-preview-empty { color: var(--text-dim); font-style: italic; }
+
+  /* Form */
   .form-group { margin-bottom: 14px; }
-  .form-label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+  .form-label { display: block; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; font-weight: 500; }
   .form-input {
-    width: 100%; padding: 8px 12px; background: var(--bg-secondary);
-    border: 1px solid var(--border); border-radius: 6px; color: var(--text-primary);
-    font-size: 13px; font-family: inherit; outline: none; transition: border-color 0.2s;
+    width: 100%; padding: 10px 14px;
+    background: rgba(0,40,80,0.3); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text-primary); font-size: 13px; font-family: inherit; outline: none;
+    transition: all 0.2s;
   }
-  .form-input:focus { border-color: var(--accent); }
+  .form-input:focus { border-color: var(--accent); box-shadow: 0 0 16px var(--accent-glow); }
   .form-input::placeholder { color: var(--text-dim); }
-  textarea.form-input { resize: vertical; min-height: 80px; line-height: 1.6; }
+  textarea.form-input { resize: vertical; min-height: 90px; line-height: 1.6; }
   select.form-input { cursor: pointer; }
-  .link-entry { display: flex; gap: 8px; margin-bottom: 8px; }
-  .link-entry input { flex: 1; }
-  .add-link-btn { width: 100%; padding: 6px; font-size: 12px; margin-top: 4px; }
-  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-dim); }
-  .empty-state .icon { font-size: 48px; opacity: 0.3; margin-bottom: 16px; }
-  .empty-state h3 { font-size: 18px; margin-bottom: 8px; color: var(--text-secondary); }
-  .toast {
-    position: fixed; bottom: 24px; right: 24px; padding: 12px 20px;
-    background: var(--bg-card); border: 1px solid var(--success);
-    border-radius: 8px; color: var(--success); font-size: 14px;
-    z-index: 1000; opacity: 0; transform: translateY(20px);
-    transition: all 0.3s; pointer-events: none;
-  }
-  .toast.show { opacity: 1; transform: translateY(0); }
+  input[type=range] { -webkit-appearance: none; width: 100%; height: 4px; background: rgba(0,60,120,0.4); border-radius: 2px; outline: none; margin: 8px 0; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); cursor: pointer; box-shadow: 0 0 10px var(--accent-glow); }
+  .link-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .link-row input { flex: 1; }
+
+  /* Empty state */
+  .empty-state { text-align: center; padding: 80px 20px; }
+  .empty-state .icon { font-size: 56px; opacity: 0.3; margin-bottom: 16px; }
+  .empty-state h3 { font-size: 18px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+  .empty-state p { font-size: 13px; color: var(--text-dim); }
+
+  /* Modal */
   .modal-overlay {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
-    z-index: 200; display: flex; align-items: center; justify-content: center;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+    backdrop-filter: blur(10px); z-index: 200;
+    display: flex; align-items: center; justify-content: center;
     opacity: 0; pointer-events: none; transition: opacity 0.2s;
   }
   .modal-overlay.show { opacity: 1; pointer-events: auto; }
   .modal {
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 12px; width: 500px; max-width: 90vw; max-height: 80vh; overflow-y: auto;
+    background: var(--bg-elevated); border: 1px solid var(--border-bright);
+    border-radius: 16px; width: 500px; max-width: 90vw; max-height: 85vh; overflow-y: auto;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
   }
-  .modal-header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 20px; border-bottom: 1px solid var(--border);
-  }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid var(--border); }
   .modal-title { font-size: 16px; font-weight: 600; }
-  .modal-close { background: none; border: none; color: var(--text-dim); font-size: 20px; cursor: pointer; padding: 4px; line-height: 1; }
-  .modal-close:hover { color: var(--text-primary); }
-  .modal-body { padding: 20px; }
-  .modal-footer { padding: 16px 20px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
+  .modal-close { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: transparent; color: var(--text-dim); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; transition: all 0.2s; }
+  .modal-close:hover { background: var(--accent-dim); color: var(--accent); border-color: var(--accent); }
+  .modal-body { padding: 24px; }
+  .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; gap: 10px; }
   .divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+  /* Toast */
+  .toast { position: fixed; bottom: 24px; right: 24px; padding: 12px 20px; background: var(--bg-elevated); border: 1px solid var(--border-bright); border-radius: 10px; color: var(--success); font-size: 13px; z-index: 1000; opacity: 0; transform: translateY(10px); transition: all 0.3s; pointer-events: none; backdrop-filter: blur(20px); box-shadow: 0 8px 32px rgba(0,0,0,0.3); }
+  .toast.show { opacity: 1; transform: translateY(0); }
 </style>
 </head>
 <body>
 
 <header class="header">
   <div class="header-left">
-    <div class="logo">
-      <div class="logo-icon">⚡</div>
-      <span>编辑台</span>
-    </div>
+    <div class="logo"><div class="logo-icon">⚡</div><span>编辑台</span></div>
   </div>
   <div class="header-right">
     <a href="/" class="btn">← 返回台</a>
+    <button class="btn btn-success" onclick="saveAll()">💾 保存全部</button>
   </div>
 </header>
 
 <div class="main">
+  <!-- Sidebar: widget types -->
   <aside class="sidebar">
     <div class="sidebar-title">添加挂件</div>
-    <button class="widget-type-btn" onclick="openAddModal('clock')"><span class="icon">⏰</span><span>数字时钟</span></button>
-    <button class="widget-type-btn" onclick="openAddModal('countdown')"><span class="icon">⏳</span><span>倒计时</span></button>
-    <button class="widget-type-btn" onclick="openAddModal('memo')"><span class="icon">📝</span><span>备忘录</span></button>
-    <button class="widget-type-btn" onclick="openAddModal('weather')"><span class="icon">🌤️</span><span>天气</span></button>
-    <button class="widget-type-btn" onclick="openAddModal('links')"><span class="icon">🔗</span><span>快捷链接</span></button>
-    <button class="widget-type-btn" onclick="openAddModal('monitor')"><span class="icon">📊</span><span>系统监控</span></button>
-    <button class="widget-type-btn" onclick="openAddModal('notes')"><span class="icon">📋</span><span>记事本</span></button>
+    <button class="type-btn" onclick="openAdd('clock')"><span class="icon">⏰</span><div><div class="label">数字时钟</div><div class="desc">实时显示当前时间</div></div></button>
+    <button class="type-btn" onclick="openAdd('countdown')"><span class="icon">⏳</span><div><div class="label">倒计时</div><div class="desc">事件倒数计时器</div></div></button>
+    <button class="type-btn" onclick="openAdd('memo')"><span class="icon">📝</span><div><div class="label">备忘录</div><div class="desc">双击主页直接编辑</div></div></button>
+    <button class="type-btn" onclick="openAdd('weather')"><span class="icon">🌤️</span><div><div class="label">天气</div><div class="desc">显示温度和天气</div></div></button>
+    <button class="type-btn" onclick="openAdd('links')"><span class="icon">🔗</span><div><div class="label">快捷链接</div><div class="desc">常用网站快速访问</div></div></button>
+    <button class="type-btn" onclick="openAdd('monitor')"><span class="icon">📊</span><div><div class="label">系统监控</div><div class="desc">CPU/内存/磁盘状态</div></div></button>
+    <button class="type-btn" onclick="openAdd('notes')"><span class="icon">📋</span><div><div class="label">记事本</div><div class="desc">随手记录想法</div></div></button>
   </aside>
 
+  <!-- Main content -->
   <section class="content">
     <div class="content-header">
-      <h1 class="content-title">已添加的挂件</h1>
-      <button class="btn btn-primary" onclick="saveAll()">💾 保存全部</button>
+      <div>
+        <div class="content-title">已添加的挂件</div>
+        <div class="content-subtitle">共 <span id="widget-count">0</span> 个挂件</div>
+      </div>
     </div>
-    <div id="widget-list" class="widget-list">
+    <div id="widget-list" class="widget-grid">
       <div class="empty-state">
         <div class="icon">📦</div>
         <h3>还没有挂件</h3>
-        <p>点击左侧的挂件类型开始添加</p>
+        <p>点击左侧挂件类型开始添加</p>
       </div>
     </div>
   </section>
 </div>
 
+<!-- Modal -->
 <div id="modal-overlay" class="modal-overlay">
   <div class="modal">
     <div class="modal-header">
@@ -208,7 +228,7 @@
     <div class="modal-body" id="modal-body"></div>
     <div class="modal-footer">
       <button class="btn" onclick="closeModal()">取消</button>
-      <button class="btn btn-success" id="modal-confirm-btn" onclick="confirmModal()">添加</button>
+      <button class="btn btn-success" id="modal-confirm" onclick="confirmModal()">添加</button>
     </div>
   </div>
 </div>
@@ -219,152 +239,139 @@
 const STORAGE_KEY = 'techdesk_v2_widgets';
 let widgets = [];
 let editingId = null;
+let addingType = null;
 
 function loadWidgets() {
-  try {
-    const data = localStorage.getItem(STORAGE_KEY);
-    return data ? JSON.parse(data) : [];
-  } catch(e) { return []; }
+  try { const d=localStorage.getItem(STORAGE_KEY); return d?JSON.parse(d):[]; } catch(e) { return []; }
 }
+function saveWidgets() { localStorage.setItem(STORAGE_KEY, JSON.stringify(widgets)); }
 
-function saveWidgets() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(widgets));
-}
+const TYPE_INFO = {
+  clock:{icon:'⏰',label:'数字时钟',name:'数字时钟'},
+  countdown:{icon:'⏳',label:'倒计时',name:'倒计时'},
+  memo:{icon:'📝',label:'备忘录',name:'备忘录'},
+  weather:{icon:'🌤️',label:'天气',name:'天气'},
+  links:{icon:'🔗',label:'快捷链接',name:'快捷链接'},
+  monitor:{icon:'📊',label:'系统监控',name:'系统监控'},
+  notes:{icon:'📋',label:'记事本',name:'记事本'},
+};
+const TYPE_OPTS = {
+  clock: '数字时钟 · 实时更新',
+  countdown: '倒计时 · 设置目标日期',
+  memo: '备忘录 · 双击主页直接编辑',
+  weather: '天气 · 显示温度和城市',
+  links: '快捷链接 · 常用网站集合',
+  monitor: '系统监控 · CPU/内存/磁盘',
+  notes: '记事本 · 随手记录'
+};
 
-function getTypeIcon(type) {
-  const m = {clock:'⏰',countdown:'⏳',memo:'📝',weather:'🌤️',links:'🔗',monitor:'📊',notes:'📋'};
-  return m[type] || '📦';
-}
-function getTypeName(type) {
-  const m = {clock:'数字时钟',countdown:'倒计时',memo:'备忘录',weather:'天气',links:'快捷链接',monitor:'系统监控',notes:'记事本'};
-  return m[type] || type;
-}
-function escapeHtml(str) {
-  if (!str) return '';
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-function renderWidgetPreview(w) {
-  const cfg = w.config || {};
-  switch (w.type) {
-    case 'clock': return `<div style="color:var(--accent);font-size:32px;font-family:monospace">${new Date().toLocaleTimeString('zh-CN',{hour12:false})}</div><div style="color:var(--text-dim);font-size:12px">数字时钟 · 实时更新</div>`;
-    case 'countdown': return `<div style="color:var(--accent);font-size:24px">⏳ ${cfg.target?'目标: '+cfg.target:'未设置目标日期'}</div><div style="color:var(--text-dim);font-size:12px">倒计时</div>`;
-    case 'memo': return `<div style="font-size:13px;line-height:1.6;color:var(--text-secondary);max-height:60px;overflow:hidden">${escapeHtml(cfg.content||'(空)')}</div>`;
-    case 'weather': return `<div style="font-size:24px">🌤️</div><div style="color:var(--accent);font-size:20px">${cfg.temp||'24'}° <span style="color:var(--text-dim);font-size:13px">${cfg.location||'北京'}</span></div>`;
-    case 'links': return `<div style="color:var(--text-dim);font-size:12px">🔗 ${(cfg.links||[]).length} 个链接</div>`;
-    case 'monitor': return `<div style="display:flex;flex-direction:column;gap:6px">
-      <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;width:30px">CPU</span><div style="flex:1;height:6px;background:var(--bg-secondary);border-radius:3px"><div style="width:${cfg.cpu||30}%;height:100%;background:var(--accent);border-radius:3px"></div></div><span style="font-size:11px;color:var(--text-dim)">${cfg.cpu||30}%</span></div>
-      <div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;width:30px">内存</span><div style="flex:1;height:6px;background:var(--bg-secondary);border-radius:3px"><div style="width:${cfg.memory||45}%;height:100%;background:var(--accent);border-radius:3px"></div></div><span style="font-size:11px;color:var(--text-dim)">${cfg.memory||45}%</span></div>
+function renderWidgetList() {
+  widgets = loadWidgets();
+  const cnt = document.getElementById('widget-count');
+  if(cnt) cnt.textContent = widgets.length;
+  const c = document.getElementById('widget-list');
+  if (!widgets.length) {
+    c.innerHTML = `<div class="empty-state"><div class="icon">📦</div><h3>还没有挂件</h3><p>点击左侧挂件类型开始添加</p></div>`;
+    return;
+  }
+  c.innerHTML = widgets.map(w => {
+    const info = TYPE_INFO[w.type] || {};
+    const preview = getPreview(w);
+    return `<div class="widget-card">
+      <div class="widget-card-header">
+        <div class="widget-info">
+          <span class="widget-icon">${info.icon||'📦'}</span>
+          <div class="widget-info-text"><div class="name">${escapeHtml(w.title)}</div><div class="type">${info.label||w.type}</div></div>
+        </div>
+        <div class="widget-actions">
+          <button class="btn btn-sm" onclick="editWidget('${w.id}')">✏️ 编辑</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteWidget('${w.id}')">🗑️</button>
+        </div>
+      </div>
+      <div class="widget-card-body"><div class="widget-preview ${preview==='(空)'?'widget-preview-empty':''}">${preview}</div></div>
     </div>`;
-    case 'notes': return `<div style="font-size:13px;color:var(--text-secondary);max-height:60px;overflow:hidden">${escapeHtml((cfg.content||'').substring(0,100))}</div>`;
+  }).join('');
+}
+
+function getPreview(w) {
+  const c=w.config||{};
+  switch(w.type) {
+    case 'clock': return '数字时钟 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+    case 'countdown': return c.target?'目标: '+c.target:'未设置目标日期';
+    case 'memo': return c.content?(c.content.substring(0,80)+(c.content.length>80?'...':'')):'(空)';
+    case 'weather': return `${c.temp||24}° · ${c.location||'北京'} · ${c.condition||'sunny'}`;
+    case 'links': return `🔗 ${(c.links||[]).length} 个链接`;
+    case 'monitor': return `CPU ${c.cpu||30}% · 内存 ${c.memory||45}% · 磁盘 ${c.disk||60}%`;
+    case 'notes': return c.content?(c.content.substring(0,80)+(c.content.length>80?'...':'')):'(空)';
     default: return '';
   }
 }
 
-function renderWidgetList() {
-  widgets = loadWidgets();
-  const container = document.getElementById('widget-list');
-  if (!widgets.length) {
-    container.innerHTML = `<div class="empty-state"><div class="icon">📦</div><h3>还没有挂件</h3><p>点击左侧的挂件类型开始添加</p></div>`;
-    return;
-  }
-  container.innerHTML = widgets.map(w => `
-    <div class="widget-item">
-      <div class="widget-item-header">
-        <div class="widget-item-info">
-          <span class="widget-item-icon">${getTypeIcon(w.type)}</span>
-          <div><div class="widget-item-title">${escapeHtml(w.title)}</div><div class="widget-item-type">${getTypeName(w.type)}</div></div>
-        </div>
-        <div class="widget-item-actions">
-          <button class="btn btn-sm" onclick="editWidget('${w.id}')">✏️ 编辑</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteWidget('${w.id}')">🗑️ 删除</button>
-        </div>
-      </div>
-      <div class="widget-item-body">${renderWidgetPreview(w)}</div>
-    </div>
-  `).join('');
-}
+function escapeHtml(s) { if(!s) return ''; const d=document.createElement('div'); d.textContent=s; return d.innerHTML; }
 
-function openAddModal(type) {
-  editingId = null;
-  document.getElementById('modal-title').textContent = '添加挂件';
-  document.getElementById('modal-confirm-btn').textContent = '添加';
-  document.getElementById('modal-body').innerHTML = getFormHTML(type, {});
+// Modal
+function openAdd(type) {
+  addingType = type; editingId = null;
+  document.getElementById('modal-title').textContent = '添加挂件：'+(TYPE_INFO[type]?.label||type);
+  document.getElementById('modal-confirm').textContent = '添加';
+  document.getElementById('modal-body').innerHTML = buildForm(type, {});
   document.getElementById('modal-overlay').classList.add('show');
 }
 
 function editWidget(id) {
-  const w = widgets.find(w => w.id === id);
+  const w = widgets.find(w=>w.id===id);
   if (!w) return;
-  editingId = id;
-  document.getElementById('modal-title').textContent = '编辑挂件';
-  document.getElementById('modal-confirm-btn').textContent = '保存修改';
-  document.getElementById('modal-body').innerHTML = getFormHTML(w.type, w.config, w.title);
+  addingType = null; editingId = id;
+  document.getElementById('modal-title').textContent = '编辑：'+escapeHtml(w.title);
+  document.getElementById('modal-confirm').textContent = '保存修改';
+  document.getElementById('modal-body').innerHTML = buildForm(w.type, w.config, w.title);
   document.getElementById('modal-overlay').classList.add('show');
 }
 
 function closeModal() {
   document.getElementById('modal-overlay').classList.remove('show');
-  editingId = null;
+  editingId = null; addingType = null;
 }
 
 function confirmModal() {
-  const type = document.getElementById('modal-type').value || (editingId ? widgets.find(w=>w.id===editingId)?.type : 'clock');
-  const title = document.getElementById('modal-title-input').value || '新挂件';
+  const type = addingType || (editingId ? widgets.find(w=>w.id===editingId)?.type : 'clock');
+  const title = document.getElementById('m-title')?.value || '新挂件';
   const config = extractConfig(type);
-
   if (editingId) {
-    const idx = widgets.findIndex(w => w.id === editingId);
-    if (idx !== -1) { widgets[idx].title = title; widgets[idx].config = config; }
+    const idx = widgets.findIndex(w=>w.id===editingId);
+    if(idx!==-1) { widgets[idx].title=title; widgets[idx].config=config; }
   } else {
     widgets.push({ id: Date.now().toString(), type, title, config });
   }
+  saveWidgets();
   closeModal();
+  renderWidgetList();
+}
+
+function deleteWidget(id) {
+  if (!confirm('确定删除这个挂件？')) return;
+  widgets = widgets.filter(w=>w.id!==id);
   saveWidgets();
   renderWidgetList();
 }
 
-function extractConfig(type) {
-  switch (type) {
-    case 'clock': return {};
-    case 'countdown': return { target: document.getElementById('cfg-target')?.value || '' };
-    case 'memo': return { content: document.getElementById('cfg-content')?.value || '' };
-    case 'weather': return {
-      temp: document.getElementById('cfg-temp')?.value || '24',
-      condition: document.getElementById('cfg-condition')?.value || 'sunny',
-      location: document.getElementById('cfg-location')?.value || '北京'
-    };
-    case 'links': {
-      const names = document.querySelectorAll('.link-name');
-      const urls = document.querySelectorAll('.link-url');
-      const links = [];
-      for (let i = 0; i < names.length; i++) {
-        if (names[i].value && urls[i].value) links.push({ name: names[i].value, url: urls[i].value });
-      }
-      return { links };
-    }
-    case 'monitor': return {
-      cpu: parseInt(document.getElementById('cfg-cpu')?.value) || 30,
-      memory: parseInt(document.getElementById('cfg-memory')?.value) || 45,
-      disk: parseInt(document.getElementById('cfg-disk')?.value) || 60
-    };
-    case 'notes': return { content: document.getElementById('cfg-content')?.value || '' };
-    default: return {};
-  }
+function saveAll() {
+  saveWidgets();
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
 }
 
-function getFormHTML(type, config, title = '') {
-  let configHTML = '';
-  switch (type) {
-    case 'clock': configHTML = '<div style="color:var(--text-dim);font-size:13px">数字时钟自动获取本地时间，无需配置。</div>'; break;
-    case 'countdown': configHTML = `<div class="form-group"><label class="form-label">目标日期</label><input class="form-input" id="cfg-target" type="datetime-local" value="${config.target||''}"></div>`; break;
-    case 'memo': configHTML = `<div class="form-group"><label class="form-label">内容</label><textarea class="form-input" id="cfg-content" rows="6" placeholder="输入备忘内容...">${config.content||''}</textarea></div>`; break;
-    case 'weather': configHTML = `
-      <div class="form-group"><label class="form-label">城市</label><input class="form-input" id="cfg-location" value="${config.location||'北京'}"></div>
-      <div class="form-group"><label class="form-label">温度 (°C)</label><input class="form-input" id="cfg-temp" type="number" value="${config.temp||'24'}"></div>
-      <div class="form-group"><label class="form-label">天气</label><select class="form-input" id="cfg-condition">
+function buildForm(type, config, title='') {
+  let cfg = '';
+  switch(type) {
+    case 'clock': cfg = '<div style="color:var(--text-dim);font-size:13px">时钟自动获取当前时间，无需配置。</div>'; break;
+    case 'countdown': cfg = `<div class="form-group"><label class="form-label">目标日期时间</label><input class="form-input" id="m-target" type="datetime-local" value="${config.target||''}"></div>`; break;
+    case 'memo': cfg = `<div class="form-group"><label class="form-label">内容</label><textarea class="form-input" id="m-content" rows="6" placeholder="输入备忘内容...">${escapeHtml(config.content||'')}</textarea></div>`; break;
+    case 'weather': cfg = `
+      <div class="form-group"><label class="form-label">城市</label><input class="form-input" id="m-location" value="${config.location||'北京'}"></div>
+      <div class="form-group"><label class="form-label">温度 (°C)</label><input class="form-input" id="m-temp" type="number" value="${config.temp||24}"></div>
+      <div class="form-group"><label class="form-label">天气</label><select class="form-input" id="m-condition">
         <option value="sunny" ${config.condition==='sunny'?'selected':''}>☀️ 晴朗</option>
         <option value="cloudy" ${config.condition==='cloudy'?'selected':''}>☁️ 多云</option>
         <option value="rainy" ${config.condition==='rainy'?'selected':''}>🌧️ 下雨</option>
@@ -372,52 +379,51 @@ function getFormHTML(type, config, title = '') {
         <option value="snowy" ${config.condition==='snowy'?'selected':''}>❄️ 下雪</option>
       </select></div>`; break;
     case 'links': {
-      const links = config.links || [{name:'',url:''}];
-      configHTML = `<div class="form-group"><label class="form-label">链接列表</label><div id="links-container">${links.map((l,i)=>`<div class="link-entry"><input class="form-input link-name" placeholder="名称" value="${l.name}"><input class="form-input link-url" placeholder="https://..." value="${l.url}"></div>`).join('')}</div><button class="btn add-link-btn" onclick="addLinkEntry()">+ 添加链接</button></div>`;
+      const links = config.links||[{name:'',url:''}];
+      cfg = `<div class="form-group"><label class="form-label">链接</label><div id="m-links">${links.map((l,i)=>`<div class="link-row"><input class="form-input" id="m-link-name-${i}" placeholder="名称" value="${escapeHtml(l.name)}"><input class="form-input" id="m-link-url-${i}" placeholder="https://..." value="${escapeHtml(l.url)}"></div>`).join('')}</div><button class="btn" onclick="addLinkRow()" style="width:100%;margin-top:4px">+ 添加链接</button></div>`;
       break;
     }
-    case 'monitor': configHTML = `
-      <div class="form-group"><label class="form-label">CPU 使用率 (%)</label><input class="form-input" id="cfg-cpu" type="range" min="0" max="100" value="${config.cpu||30}" oninput="this.nextElementSibling.textContent=this.value+'%'"><div style="text-align:center;color:var(--accent);margin-top:4px">${config.cpu||30}%</div></div>
-      <div class="form-group"><label class="form-label">内存使用率 (%)</label><input class="form-input" id="cfg-memory" type="range" min="0" max="100" value="${config.memory||45}" oninput="this.nextElementSibling.textContent=this.value+'%'"><div style="text-align:center;color:var(--accent);margin-top:4px">${config.memory||45}%</div></div>
-      <div class="form-group"><label class="form-label">磁盘使用率 (%)</label><input class="form-input" id="cfg-disk" type="range" min="0" max="100" value="${config.disk||60}" oninput="this.nextElementSibling.textContent=this.value+'%'"><div style="text-align:center;color:var(--accent);margin-top:4px">${config.disk||60}%</div></div>`; break;
-    case 'notes': configHTML = `<div class="form-group"><label class="form-label">内容</label><textarea class="form-input" id="cfg-content" rows="6" placeholder="记事内容...">${config.content||''}</textarea></div>`; break;
+    case 'monitor': cfg = `
+      <div class="form-group"><label class="form-label">CPU 使用率 (%)</label><input class="form-input" id="m-cpu" type="range" min="0" max="100" value="${config.cpu||30}" oninput="this.nextElementSibling.textContent=this.value+'%'"><div style="text-align:center;color:var(--accent)">${config.cpu||30}%</div></div>
+      <div class="form-group"><label class="form-label">内存使用率 (%)</label><input class="form-input" id="m-memory" type="range" min="0" max="100" value="${config.memory||45}" oninput="this.nextElementSibling.textContent=this.value+'%'"><div style="text-align:center;color:var(--accent)">${config.memory||45}%</div></div>
+      <div class="form-group"><label class="form-label">磁盘使用率 (%)</label><input class="form-input" id="m-disk" type="range" min="0" max="100" value="${config.disk||60}" oninput="this.nextElementSibling.textContent=this.value+'%'"><div style="text-align:center;color:var(--accent)">${config.disk||60}%</div></div>`; break;
+    case 'notes': cfg = `<div class="form-group"><label class="form-label">内容</label><textarea class="form-input" id="m-content" rows="6" placeholder="记事内容...">${escapeHtml(config.content||'')}</textarea></div>`; break;
   }
-  return `
-    <input type="hidden" id="modal-type" value="${type}">
-    <div class="form-group"><label class="form-label">挂件名称</label><input class="form-input" id="modal-title-input" value="${title}" placeholder="给挂件起个名字"></div>
-    <hr class="divider">
-    <div class="form-group"><label class="form-label">挂件配置</label></div>
-    ${configHTML}
-  `;
+  return `<div class="form-group"><label class="form-label">挂件名称</label><input class="form-input" id="m-title" value="${escapeHtml(title)}" placeholder="给挂件起个名字"></div><hr class="divider"><div class="form-group"><label class="form-label">配置</label></div>${cfg}`;
 }
 
-function addLinkEntry() {
-  const container = document.getElementById('links-container');
-  const div = document.createElement('div');
-  div.className = 'link-entry';
-  div.innerHTML = `<input class="form-input link-name" placeholder="名称" value=""><input class="form-input link-url" placeholder="https://..." value="">`;
-  container.appendChild(div);
+let linkRowCount = (widgets.find(w=>w.id===editingId)?.config?.links?.length)||1;
+function addLinkRow() {
+  linkRowCount++;
+  const c = document.getElementById('m-links');
+  const d = document.createElement('div'); d.className='link-row';
+  d.innerHTML=`<input class="form-input" id="m-link-name-${linkRowCount}" placeholder="名称" value=""><input class="form-input" id="m-link-url-${linkRowCount}" placeholder="https://..." value="">`;
+  c.appendChild(d);
 }
 
-function saveAll() {
-  saveWidgets();
-  showToast();
+function extractConfig(type) {
+  switch(type) {
+    case 'clock': return {};
+    case 'countdown': return { target: document.getElementById('m-target')?.value||'' };
+    case 'memo': return { content: document.getElementById('m-content')?.value||'' };
+    case 'weather': {
+      const sel = document.getElementById('m-condition');
+      const txt = sel?.options?.[sel?.selectedIndex]?.text||'晴朗';
+      return { temp: document.getElementById('m-temp')?.value||'24', condition: document.getElementById('m-condition')?.value||'sunny', location: document.getElementById('m-location')?.value||'北京', conditionText: txt };
+    }
+    case 'links': {
+      const rows = document.querySelectorAll('.link-row');
+      const links = [];
+      rows.forEach(r => { const n=r.querySelector('.form-input:nth-child(1)')?.value; const u=r.querySelector('.form-input:nth-child(2)')?.value; if(n&&u) links.push({name:n,url:u}); });
+      return { links };
+    }
+    case 'monitor': return { cpu:parseInt(document.getElementById('m-cpu')?.value)||30, memory:parseInt(document.getElementById('m-memory')?.value)||45, disk:parseInt(document.getElementById('m-disk')?.value)||60 };
+    case 'notes': return { content: document.getElementById('m-content')?.value||'' };
+    default: return {};
+  }
 }
 
-function deleteWidget(id) {
-  if (!confirm('确定删除这个挂件？')) return;
-  widgets = widgets.filter(w => w.id !== id);
-  saveWidgets();
-  renderWidgetList();
-}
-
-function showToast() {
-  const t = document.getElementById('toast');
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2000);
-}
-
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
 renderWidgetList();
 </script>
 </body>
